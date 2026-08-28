@@ -96,10 +96,23 @@ A few flags at the top of `kepler_classifier.py`:
 
 ## Results
 
-On a held-out 20% test split, the model typically reaches ~85-90% accuracy
-in binary mode with `INCLUDE_FP_FLAGS=False`. `koi_model_snr` and
-`koi_depth` are usually the strongest predictors — see
-`outputs/feature_importance.png` after running.
+On a held-out 20% test split (binary mode, `INCLUDE_FP_FLAGS=False`):
+
+- **Accuracy: 92.8%**
+- False positives correctly identified: 899/968 (92.9%)
+- Confirmed planets correctly identified: 510/550 (92.7%)
+- 40 real planets missed, 69 false positives mistaken for planets
+
+`koi_prad` (planet radius) is the strongest predictor by a clear margin —
+implausibly large "planets" are usually eclipsing binary stars, a classic
+false-positive source. `koi_model_snr` (signal-to-noise) is second — a
+cleaner transit signal is more likely to be real. `koi_period`,
+`koi_impact`, and `koi_depth` round out the top five. Stellar properties
+(`koi_steff`, `koi_srad`, `koi_slogg`) matter least, which makes sense
+since they describe the host star rather than the transit signal itself.
+
+See `outputs/confusion_matrix.png` and `outputs/feature_importance.png`
+after running.
 
 ## Possible extensions
 
