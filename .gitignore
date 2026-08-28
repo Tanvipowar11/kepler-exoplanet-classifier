@@ -1,0 +1,15 @@
+# Data (large, third-party, download fresh from NASA archive)
+data/*.csv
+
+# Generated outputs
+outputs/*.png
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# OS
+.DS_Store
